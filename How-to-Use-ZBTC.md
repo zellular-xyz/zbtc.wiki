@@ -24,21 +24,40 @@ After installing and launching the wallet, you can obtain testnet Bitcoin by usi
 This figure illustrates the process of bridging BTC from the Bitcoin network to an EVM-based network.
 
 <div align="center">
-<img src="https://github.com/user-attachments/assets/4ad7226b-7cfc-4946-b400-460ef3406ed4" width="600" align="center">
-<p></p>
-</div>
+<img src="https://github.com/user-attachments/assets/4ad7226b-7cfc-4946-b400-460ef3406ed4" width="600" >
+</div><br>
 
 To bridge BTC to an EVM-based network, follow these steps:
 
 - Transfer the desired amount of BTC to the ZBTC MPC wallet. Include the destination Ethereum address without `0x` as `OP_RETURN` data in the deposit tx as follows:
 
+<div align="center">
 <img src="https://github.com/user-attachments/assets/a36441b8-77ec-4d9a-a843-48de20b40f3e" alt="Deposit with OP_RETURN" width="500" />
+</div><br>
 
 - Send a request to the Signature Aggregator (SA) for a signature:
 
-```bash
-curl -X POST http://localhost:8000/mint -d '{"tx_hash": "[your-deposit-tx-hash]"}' -H "Content-Type: application/json"
-```
+    ```bash
+    curl -X POST http://localhost:8000/mint -d '{"tx_hash": "[deposit-tx-hash]"}' -H "Content-Type: application/json"
+    ```
 
+### Burn ZBTC and Withdraw BTC
+
+This figure illustrates the process of bridging BTC from an EVM-based network back to Bitcoin.
+
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/12d8d55e-cb13-4918-8058-5dd9f37e99a9" alt="Bridge from EVM-based to BTC Network"  width=900>
+</div><br>
+
+To bridge BTC back to the Bitcoin network:
+
+- Deposit a negligible amount of BTC to the MPC wallet. The hash of this tx is used to prevent replay attacks. The extra amount deposited in this tx will be returned to you when you withdraw your BTC.
+
+- Burn ZBTC on the EVM-based network by providing the hash of the above tx.
+
+- Submit a withdrawal request using the following command:
+    ```bash
+    curl -X POST http://localhost:8000/burn -d '{"tx_hash": [burn-tx-hash]}' -H "Content-Type: application/json"
+    ```
 
 
