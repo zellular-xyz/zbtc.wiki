@@ -18,3 +18,27 @@ After installing and launching the wallet, you can obtain testnet Bitcoin by usi
 
 > [!TIP]
 > If the amount of testnet Bitcoin from the faucets is insufficient, you can also join the [Zellular Discord](https://discord.com/invite/zellular) and request additional `testnet3` BTC.
+
+## Deposit BTC and Mint ZBTC
+
+This figure illustrates the process of bridging BTC from the Bitcoin network to an EVM-based network.
+
+<div align="center">
+<img src="https://github.com/user-attachments/assets/4ad7226b-7cfc-4946-b400-460ef3406ed4" width="600" align="center">
+<p></p>
+</div>
+
+To bridge BTC to an EVM-based network, follow these steps:
+
+- Transfer the desired amount of BTC to the ZBTC MPC wallet. Include the destination Ethereum address without `0x` as `OP_RETURN` data in the deposit tx as follows:
+
+<img src="https://github.com/user-attachments/assets/a36441b8-77ec-4d9a-a843-48de20b40f3e" alt="Deposit with OP_RETURN" width="500" />
+
+- Send a request to the Signature Aggregator (SA) for a signature:
+
+```bash
+curl -X POST http://localhost:8000/mint -d '{"tx_hash": "[your-deposit-tx-hash]"}' -H "Content-Type: application/json"
+```
+
+
+
