@@ -1,4 +1,0 @@
-- [Home](Home)
-- [Node Installation Guide](Node-Installation-Guide)
-- [Run EigenLayer Holesky Node](Run-EigenLayer-Holesky-Node)
-- [How to Use ZBTC](How-to-Use-ZBTC)
